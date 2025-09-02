@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Infraestructura | RED DE SALUD YACUIBA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- BIBLIOTECAS PARA REPORTES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/docx@8.5.0/build/index.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header class="main-header">
+            <h1>SERVICIO DEPARTAMENTAL DE SALUD TARIJA</h1>
+            <h2 class="subtitle-header">GESTIÓN DE CALIDAD RED DE SALUD YACUIBA</h2>
+            <h3>FORMULACIÓN DE VERIFICACIÓN DE AMBIENTES E INFRAESTRUCTURA / CENTRO DE SALUD CON INTERNACIÓN (CSCI) <span class="subtitle-fund">Fund. EEGO</span></h3>
+        </header>
+
+        <section class="project-info">
+            <div class="info-field">
+                <label for="establecimiento">Establecimiento de Salud:</label>
+                <input type="text" id="establecimiento" placeholder="Nombre del establecimiento...">
+            </div>
+            <div class="info-field">
+                <label for="coordinacion">Coordinación de Red:</label>
+                <input type="text" id="coordinacion" placeholder="Nombre de la red...">
+            </div>
+            <div class="info-field">
+                <label for="responsable-header">Responsable del EESS:</label>
+                <input type="text" id="responsable-header" placeholder="Nombre del responsable...">
+            </div>
+            <div class="info-field">
+                <label for="fecha">Fecha de Evaluación:</label>
+                <input type="date" id="fecha">
+            </div>
+        </section>
+
+        <main class="content-grid">
+            <div class="table-container">
+                <table id="checklist-table">
+                    <thead>
+                        <tr>
+                            <th>ÁREA</th>
+                            <th>AMBIENTE</th>
+                            <th>CANT.</th>
+                            <th>SUPERFICIE (m²)</th>
+                            <th>TOTAL (m²)</th>
+                            <th>CUENTA CON EL AMBIENTE (1=SI, 0=NO)</th>
+                            <th>CUMPLIMIENTO DE SUPERFICIE</th>
+                            <th>OBSERVACIONES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filas generadas según la imagen del Centro de Salud Integral (CSCI) -->
+                        <!-- PÚBLICA -->
+                        <tr>
+                            <td data-label="ÁREA" rowspan="4">PÚBLICA</td>
+                            <td data-label="AMBIENTE">Galería Exterior o Vestíbulo</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">15.00</td>
+                            <td data-label="TOTAL (m²)" class="total">15.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Hall de Ingreso</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">12.00</td>
+                            <td data-label="TOTAL (m²)" class="total">12.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Baño publico</td>
+                            <td data-label="CANT." class="cantidad">2</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">3.50</td>
+                            <td data-label="TOTAL (m²)" class="total">7.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Baño minusvalidos</td>
+                            <td data-label="CANT." class="cantidad">0</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">0.00</td>
+                            <td data-label="TOTAL (m²)" class="total">0.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0" selected>NO</option><option value="1">SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <!-- ADMINISTRATIVA -->
+                        <tr>
+                            <td data-label="ÁREA" rowspan="3">ADMINISTRATIVA</td>
+                            <td data-label="AMBIENTE">Recepción y archivo</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">14.00</td>
+                            <td data-label="TOTAL (m²)" class="total">14.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Sala de uso Multiple</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">27.00</td>
+                            <td data-label="TOTAL (m²)" class="total">27.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Farmacia y depósito</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">40.00</td>
+                            <td data-label="TOTAL (m²)" class="total">40.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <!-- ATENCIÓN AMBULATORIA -->
+                        <tr>
+                            <td data-label="ÁREA" rowspan="5">ATENCIÓN AMBULATORIA</td>
+                            <td data-label="AMBIENTE">Consultorio Médico</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">16.00</td>
+                            <td data-label="TOTAL (m²)" class="total">16.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Consultorio Odontología</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">16.00</td>
+                            <td data-label="TOTAL (m²)" class="total">16.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Enfermería Polivalente</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">28.00</td>
+                            <td data-label="TOTAL (m²)" class="total">28.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Sala DOTS</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">12.00</td>
+                            <td data-label="TOTAL (m²)" class="total">12.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Consultorio Medicina Tradicional</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">24.00</td>
+                            <td data-label="TOTAL (m²)" class="total">24.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <!-- SERVICIOS COMPLEMENTARIOS DE DIAGNÓSTICO -->
+                        <tr>
+                            <td data-label="ÁREA" rowspan="1">SERVICIOS COMPLEMENTARIOS DE DIAGNÓSTICO</td>
+                            <td data-label="AMBIENTE">Laboratorio básico</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">16.00</td>
+                            <td data-label="TOTAL (m²)" class="total">16.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <!-- INTERNACIÓN -->
+                        <tr>
+                            <td data-label="ÁREA" rowspan="2">INTERNACIÓN</td>
+                            <td data-label="AMBIENTE">Sala de internacion de tránsito</td>
+                            <td data-label="CANT." class="cantidad">2</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">11.00</td>
+                            <td data-label="TOTAL (m²)" class="total">22.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Baño usuarios</td>
+                            <td data-label="CANT." class="cantidad">2</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">4.00</td>
+                            <td data-label="TOTAL (m²)" class="total">8.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <!-- MATERNIDAD -->
+                        <tr>
+                            <td data-label="ÁREA" rowspan="1">MATERNIDAD</td>
+                            <td data-label="AMBIENTE">Sala de partos con adecuación cultural</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">34.00</td>
+                            <td data-label="TOTAL (m²)" class="total">34.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <!-- SERVICIOS GENERALES -->
+                        <tr>
+                            <td data-label="ÁREA" rowspan="5">SERVICIOS GENERALES</td>
+                            <td data-label="AMBIENTE">Almacén general</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">8.00</td>
+                            <td data-label="TOTAL (m²)" class="total">8.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Depósito</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">8.00</td>
+                            <td data-label="TOTAL (m²)" class="total">8.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Deposito final RGES</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">5.00</td>
+                            <td data-label="TOTAL (m²)" class="total">5.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Cuarto de limpieza</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">2.00</td>
+                            <td data-label="TOTAL (m²)" class="total">2.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Garaje</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">15.00</td>
+                            <td data-label="TOTAL (m²)" class="total">15.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <!-- VIVIENDA -->
+                        <tr>
+                            <td data-label="ÁREA" rowspan="2">VIVIENDA</td>
+                            <td data-label="AMBIENTE">Vivienda personal (4 personas)</td>
+                            <td data-label="CANT." class="cantidad">4</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">21.00</td>
+                            <td data-label="TOTAL (m²)" class="total">84.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                        <tr>
+                            <td data-label="AMBIENTE">Portería</td>
+                            <td data-label="CANT." class="cantidad">1</td>
+                            <td data-label="SUPERFICIE (m²)" class="superficie">16.00</td>
+                            <td data-label="TOTAL (m²)" class="total">16.00</td>
+                            <td data-label="CUENTA CON AMBIENTE"><select class="check-ambiente"><option value="0">NO</option><option value="1" selected>SÍ</option></select></td>
+                            <td data-label="CUMPLIMIENTO DE SUPERFICIE"><input type="number" class="superficie-medida-input" placeholder="0.00"></td>
+                            <td data-label="OBSERVACIONES"><input type="text" placeholder="..."></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <aside class="results-panel">
+                <h2 class="glow-text">ESTADO Y ACCIONES</h2>
+                <div class="stat-box">
+                    <span>Superficie Requerida</span>
+                    <p><span id="total-requerido">429.00</span> m²</p>
+                </div>
+                <div class="stat-box">
+                    <span class="glow-text">Superficie Cumplida</span>
+                    <p><span id="total-cumplido">0.00</span> m²</p>
+                </div>
+                <div class="progress-container">
+                    <h3>CUMPLIMIENTO TOTAL</h3>
+                    <div class="progress-bar-outline">
+                        <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
+                    </div>
+                    <p class="percentage glow-text" id="percentage">0%</p>
+                </div>
+
+                <div class="actions">
+                    <h3>Acciones</h3>
+                    <button id="save-btn"><span class="icon">&#x1F4BE;</span> Terminar y Guardar</button>
+                    <button id="clear-btn"><span class="icon">&#x1F5D1;</span> Limpiar Formulario</button>
+                    <button id="print-btn"><span class="icon">&#x1F5A8;</span> Imprimir Reporte</button>
+                    <button id="word-btn"><span class="icon">&#x1F4DD;</span> Exportar a Word</button>
+                    <button id="excel-btn"><span class="icon">&#x1F4C4;</span> Exportar a Excel</button>
+                    <button id="share-btn"><span class="icon">&#x1F4E9;</span> Compartir (WhatsApp y más)</button>
+                </div>
+                 <div class="saved-records">
+                    <h3>Evaluaciones Anteriores</h3>
+                    <button id="toggle-saved-btn">Ver Evaluaciones Guardadas</button>
+                    <div id="saved-list" class="hidden"></div>
+                </div>
+            </aside>
+        </main>
+        
+        <footer class="main-footer">
+             <section class="summary-section" id="summary-section-footer">
+                 <div class="summary-field">
+                    <label>Superficie útil:</label>
+                    <input type="text" id="superficie-util" value="0.00" readonly>
+                </div>
+                 <div class="summary-field">
+                    <label>Superficie de circulación:</label>
+                    <input type="text" id="superficie-circulacion" value="0.00" readonly>
+                </div>
+                 <div class="summary-field total-summary">
+                    <label>SUPERFICIE TOTAL:</label>
+                    <input type="text" id="superficie-total-final" value="0.00" readonly>
+                </div>
+            </section>
+
+            <section class="signatures-info">
+                 <div class="signature-block">
+                    <label for="resp-nombre">Firma y sello Responsable EESS</label>
+                    <input id="resp-nombre" type="text" placeholder="Ingresar nombre completo...">
+                </div>
+                <div class="signature-block">
+                    <label for="eval-nombre">Firma y sello del Evaluador</label>
+                    <input id="eval-nombre" type="text" placeholder="Ingresar nombre completo...">
+                </div>
+            </section>
+        </footer>
+    </div>
+    
+    <div id="print-summary" style="display:none;">
+        <h2 class="print-title">RESUMEN COMPLETO DE CUMPLIMIENTO</h2>
+        <table class="print-summary-table">
+             <tbody>
+                <tr><td><strong>Establecimiento:</strong></td><td><span id="print-establecimiento"></span></td></tr>
+                <tr><td><strong>Fecha de Evaluación:</strong></td><td><span id="print-fecha"></span></td></tr>
+                <tr><td><strong>Superficie Requerida Total:</strong></td><td><span id="print-total-requerido">0.00</span> m²</td></tr>
+                <tr><td><strong>Superficie Cumplida Total:</strong></td><td><span id="print-total-cumplido">0.00</span> m²</td></tr>
+                <tr><td><strong>Porcentaje de Cumplimiento:</strong></td><td class="percentage-cell"><span id="print-percentage">0%</span></td></tr>
+                <tr><td>Superficie Útil (Suma de superficies cumplidas):</td><td><span id="print-superficie-util">0.00</span> m²</td></tr>
+                <tr><td>Superficie de Circulación (30% sobre la útil):</td><td><span id="print-superficie-circulacion">0.00</span> m²</td></tr>
+                <tr class="total-row"><td><strong>SUPERFICIE TOTAL CONSTRUIDA (Útil + Circulación):</strong></td><td><strong><span id="print-superficie-total-final">0.00</span> m²</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
